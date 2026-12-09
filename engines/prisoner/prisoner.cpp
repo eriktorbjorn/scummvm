@@ -104,6 +104,10 @@ PrisonerEngine::~PrisonerEngine() {
 	delete _rnd;
 }
 
+Common::Platform PrisonerEngine::getPlatform() const {
+	return _gameDescription->platform;
+}
+
 Common::Error PrisonerEngine::run() {
 	initGraphics(640, 480);
 
@@ -120,7 +124,7 @@ Common::Error PrisonerEngine::run() {
 	_cameraY = 0;
 
 	_screen = new Screen(this);
-	_resLoader = new PrisonerResourceLoader(_languageChar);
+	_resLoader = new PrisonerResourceLoader(this, _languageChar);
 
 	// Videos with speech are in a language-specific folder, e.g. E_VIDEO (like the original)
 	const Common::FSNode gameDataDir(ConfMan.getPath("path"));
@@ -981,6 +985,11 @@ void PrisonerEngine::setUserInput(bool enabled) {
 }
 
 void PrisonerEngine::playMux(Common::String filename) {
+	if (getPlatform() == Common::kPlatformWindows) {
+		debug("TODO: Implement SMK player");
+		return;
+	}
+
 	MuxPlayer *muxPlayer;
 
 	debug("playMux('%s')", filename.c_str());

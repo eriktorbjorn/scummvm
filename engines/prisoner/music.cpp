@@ -31,6 +31,11 @@
 namespace Prisoner {
 
 void PrisonerEngine::playMusic(int16 musicIndex, bool loop, int16 loopCount) {
+	if (getPlatform() == Common::kPlatformWindows) {
+		debug("TODO: Implement music");
+		return;
+	}
+
 	if (musicIndex >= 0) {
 		MusicSlot &musicSlot = _musics[musicIndex];
 		stopMusic(musicIndex);
@@ -109,6 +114,10 @@ void PrisonerEngine::setMusicVolume(int16 musicIndex, uint volume) {
 }
 
 int16 PrisonerEngine::loadMusic(Common::String &pakName, int16 pakSlot, bool moduleWide) {
+	if (getPlatform() == Common::kPlatformWindows) {
+		debug("TODO: Implement music");
+		return 0;
+	}
 	// The original only has one music slot and always replaces what's in it
 	const int16 musicIndex = 0;
 	if (!_musics[musicIndex].isEmpty())

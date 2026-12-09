@@ -26,13 +26,17 @@
 #include "common/stream.h"
 #include "common/compression/deflate.h"
 
+#include "common/platform.h"
+
+#include "prisoner/prisoner.h"
 #include "prisoner/resourcemgr.h"
 
 namespace Prisoner {
 
 /* PrisonerResourceLoader */
 
-PrisonerResourceLoader::PrisonerResourceLoader(char languageChar) {
+PrisonerResourceLoader::PrisonerResourceLoader(PrisonerEngine *vm, char languageChar) {
+	_vm = vm;
 
 	// NOTE: An alternative to hardcoding the data would be to load it from the game Exe
 	// (The file-based loadDirectory supports this already.)
@@ -127,7 +131,16 @@ PrisonerResourceLoader::PrisonerResourceLoader(char languageChar) {
 	*/
 
 	addArchive("KSVGA.KRO", kPrisonerKSVGADirectory, kPrisonerKSVGAResourceTypes);
-	addArchive("KSOUND.KRO", kPrisonerDOSKSOUNDDirectory, kPrisonerKSOUNDResourceTypes);
+	switch (_vm->getPlatform()) {
+	case Common::kPlatformDOS:
+		addArchive("KSOUND.KRO", kPrisonerDOSKSOUNDDirectory, kPrisonerKSOUNDResourceTypes);
+		break;
+	case Common::kPlatformWindows:
+		addArchive("KSOUNDW.KRO", kPrisonerDOSKSOUNDDirectory, kPrisonerKSOUNDResourceTypes);
+		break;
+	default:
+		error("PrisonerResourceLoader: Unknown platform");
+	}
 
 	Common::String kroName = Common::String::format("%c_KLANG.KRO", languageChar);
 	Common::String binName = Common::String::format("%c_KLANG.BIN", languageChar);

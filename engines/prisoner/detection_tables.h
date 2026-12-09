@@ -33,7 +33,7 @@ const ADGameDescription gameDescriptions[] = {
 	{
 		"prisoner",
 		0,
-		AD_ENTRY1s("a_klang.bin", "f20001d885aee4e6320052a4368bf8cf", 561),
+		AD_ENTRY2s("a_klang.bin", "f20001d885aee4e6320052a4368bf8cf", 561, "ksound.kro", "91ef5d6ff99ba72760096b390941aced", 93838207),
 		Common::EN_ANY,
 		Common::kPlatformDOS,
 		ADGF_TESTING,
@@ -44,7 +44,7 @@ const ADGameDescription gameDescriptions[] = {
 	{
 		"prisoner",
 		0,
-		AD_ENTRY1s("e_klang.bin", "898cc3ba5b382cf9eed2918bea56ac64", 561),
+		AD_ENTRY2s("e_klang.bin", "898cc3ba5b382cf9eed2918bea56ac64", 561, "ksound.kro", "95e0ee7774294dd073f499e67d66e19d", 93841604),
 		Common::EN_ANY,
 		Common::kPlatformDOS,
 		ADGF_TESTING,
@@ -55,9 +55,9 @@ const ADGameDescription gameDescriptions[] = {
 	{
 		"prisoner",
 		0,
-		AD_ENTRY1s("e_klang.bin", "c8e85c96425a2c5bd535410ef39fd9fe", 561),
+		AD_ENTRY2s("e_klang.bin", "c8e85c96425a2c5bd535410ef39fd9fe", 561, "ksoundw.kro", "bfbfd6fe1f15d4eaa8b7bf71cdd1cf4d", 7160115),
 		Common::EN_ANY,
-		Common::kPlatformDOS,
+		Common::kPlatformWindows,
 		ADGF_TESTING,
 		GUIO4(GAMEOPTION_ORIGINAL_SAVELOAD, GAMEOPTION_MIDI_MUSIC, GUIO_MIDIGM, GUIO_MIDIADLIB)
 	},
@@ -66,9 +66,9 @@ const ADGameDescription gameDescriptions[] = {
 	{
 		"prisoner",
 		0,
-		AD_ENTRY1s("d_klang.bin", "2c5e71abf3c7908f80db62fe850a459b", 561),
+		AD_ENTRY2s("d_klang.bin", "2c5e71abf3c7908f80db62fe850a459b", 561, "ksoundw.kro", "bfbfd6fe1f15d4eaa8b7bf71cdd1cf4d", 7160115),
 		Common::DE_DEU,
-		Common::kPlatformDOS,
+		Common::kPlatformWindows,
 		ADGF_TESTING,
 		GUIO4(GAMEOPTION_ORIGINAL_SAVELOAD, GAMEOPTION_MIDI_MUSIC, GUIO_MIDIGM, GUIO_MIDIADLIB)
 	},
@@ -77,9 +77,9 @@ const ADGameDescription gameDescriptions[] = {
 	{
 		"prisoner",
 		0,
-		AD_ENTRY1s("f_klang.bin", "08866dc389a00b2c3c611b782c68220c", 561),
+		AD_ENTRY2s("f_klang.bin", "08866dc389a00b2c3c611b782c68220c", 561, "ksoundw.kro", "bfbfd6fe1f15d4eaa8b7bf71cdd1cf4d", 7160115),
 		Common::FR_FRA,
-		Common::kPlatformDOS,
+		Common::kPlatformWindows,
 		ADGF_TESTING,
 		GUIO4(GAMEOPTION_ORIGINAL_SAVELOAD, GAMEOPTION_MIDI_MUSIC, GUIO_MIDIGM, GUIO_MIDIADLIB)
 	},
@@ -88,9 +88,9 @@ const ADGameDescription gameDescriptions[] = {
 	{
 		"prisoner",
 		0,
-		AD_ENTRY1s("n_klang.bin", "dd8bcbe13bbf2cc2f5039dd4254b74b7", 561),
+		AD_ENTRY2s("n_klang.bin", "dd8bcbe13bbf2cc2f5039dd4254b74b7", 561, "ksoundw.kro", "bfbfd6fe1f15d4eaa8b7bf71cdd1cf4d", 7160115),
 		Common::NL_NLD,
-		Common::kPlatformDOS,
+		Common::kPlatformWindows,
 		ADGF_TESTING,
 		GUIO4(GAMEOPTION_ORIGINAL_SAVELOAD, GAMEOPTION_MIDI_MUSIC, GUIO_MIDIGM, GUIO_MIDIADLIB)
 	},
@@ -99,9 +99,9 @@ const ADGameDescription gameDescriptions[] = {
 	{
 		"prisoner",
 		0,
-		AD_ENTRY1s("w_klang.bin", "68ee7ecba3965975bb857d41026be4b7", 561),
+		AD_ENTRY2s("w_klang.bin", "68ee7ecba3965975bb857d41026be4b7", 561, "ksoundw.kro", "bfbfd6fe1f15d4eaa8b7bf71cdd1cf4d", 7160115),
 		Common::SV_SWE,
-		Common::kPlatformDOS,
+		Common::kPlatformWindows,
 		ADGF_TESTING,
 		GUIO4(GAMEOPTION_ORIGINAL_SAVELOAD, GAMEOPTION_MIDI_MUSIC, GUIO_MIDIGM, GUIO_MIDIADLIB)
 	},

@@ -33,6 +33,8 @@
 
 namespace Prisoner {
 
+class PrisonerEngine;
+
 const int16 kMaxResourceSlots = 100;
 
 class BaseResource {
@@ -58,7 +60,7 @@ public:
 
 class PrisonerResourceLoader : public ResourceLoader {
 public:
-	PrisonerResourceLoader(char languageChar);
+	PrisonerResourceLoader(PrisonerEngine *vm, char languageChar);
 	~PrisonerResourceLoader();
 	byte *load(Common::String &pakName, int16 pakSlot, int16 type, uint32 &dataSize);
 	KroArchive *getArchiveForType(int16 type);
@@ -66,6 +68,9 @@ public:
 	void addArchive(const char *filename, const char *directoryFilename, uint32 offset, bool isEncrypted, const int16 *resourceTypes);
 protected:
 	Common::Array<KroArchive *> _archives;
+
+private:
+	PrisonerEngine *_vm;
 };
 
 class ResourceManager {
